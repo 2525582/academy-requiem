@@ -72,6 +72,15 @@ button{font-family:inherit;cursor:pointer}
 .portrait.dim{filter:brightness(.45) saturate(.55) drop-shadow(0 12px 24px rgba(0,0,0,.65))}
 .portrait.active{transform:translateY(-6px)}
 .portrait.center.active{transform:translateX(-50%) translateY(-6px)}
+/* trio layout: Seiichi on stage together with Shiori and Ibara.
+   Shrink all three (height capped by viewport width; widest portrait aspect is
+   0.77, so 38vw height keeps each width at or under ~29% of the stage) and
+   spread them left / center / right on the same bottom line so no face is covered. */
+#stage.trio .portrait{height:min(76vh,38vw,880px)}
+#stage.trio .portrait.left{left:.5%}
+#stage.trio .portrait.right{right:.5%}
+#stage.trio .portrait.active{z-index:3;transform:translateY(-6px) scale(1.04);transform-origin:50% 100%}
+#stage.trio .portrait.center.active{transform:translateX(-50%) translateY(-6px) scale(1.04)}
 /* full-screen CG events */
 #cgLayer{position:absolute;inset:0;z-index:6;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
 #cgLayer.show{opacity:1}
@@ -115,6 +124,10 @@ button{font-family:inherit;cursor:pointer}
   .portrait{height:47vh;bottom:27%}
   .portrait.left{left:-5%}
   .portrait.right{right:-5%}
+  /* trio on phone: 42vw height keeps each width at or under ~32% of the stage */
+  #stage.trio .portrait{height:42vw;bottom:27%}
+  #stage.trio .portrait.left{left:0}
+  #stage.trio .portrait.right{right:0}
   #dialogue{min-height:29%;padding:24px 15px 26px}
   #textBox{font-size:15px;line-height:1.85}
   .tool-btn{font-size:10px;padding:6px 6px}

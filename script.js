@@ -496,6 +496,7 @@ function renderLine(){
   var showS=inGroup&&!hideFlags.s, showI=inGroup&&!hideFlags.i;
   var showJ=inGroup&&!!sc.castJ&&!hideFlags.j;
   ps.classList.toggle("show",!!showS); pi.classList.toggle("show",!!showI); pj.classList.toggle("show",!!showJ);
+  $("stage").classList.toggle("trio",!!showJ);
   ps.classList.toggle("dim",who!=="s"); pi.classList.toggle("dim",who!=="i"); pj.classList.toggle("dim",who!=="j");
   ps.classList.toggle("active",who==="s"); pi.classList.toggle("active",who==="i"); pj.classList.toggle("active",who==="j");
   var nb=$("nameBox"); nb.textContent=NAMES[who]||"　"; nb.className=who==="s"?"shiori":(who==="i"?"ibara":""); nb.id="nameBox";
