@@ -43,7 +43,10 @@ button{font-family:inherit;cursor:pointer}
 /* title */
 #titleScreen{background:linear-gradient(180deg,rgba(5,5,8,.55),rgba(5,5,8,.92));display:none}
 #titleScreen.is-active{display:flex;align-items:center;justify-content:center}
-.title-inner{max-width:560px;width:92%;text-align:left;padding:30px 6px}
+.title-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.title-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.title-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,8,.48),rgba(5,5,8,.78) 55%,rgba(5,5,8,.94))}
+.title-inner{position:relative;z-index:2;max-width:560px;width:92%;text-align:left;padding:30px 6px}
 .title-kicker{font-size:11px;letter-spacing:.42em;color:#c8a0a8;margin-bottom:14px}
 .title-main{font-size:clamp(44px,11vw,76px);line-height:1.02;letter-spacing:.06em;font-weight:700;text-shadow:0 4px 30px rgba(168,50,66,.45)}
 .title-sub{font-size:clamp(17px,4.6vw,24px);letter-spacing:.3em;color:#e5cdd2;margin:16px 0 12px}
@@ -60,13 +63,19 @@ button{font-family:inherit;cursor:pointer}
 /* game */
 #gameScreen{background:transparent}
 #stage{position:absolute;inset:0;pointer-events:none}
-.portrait{position:absolute;bottom:24%;width:min(38vw,300px);height:min(52vh,470px);overflow:hidden;border:1px solid rgba(255,255,255,.18);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);transition:filter .35s,opacity .35s,transform .35s;opacity:0}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.portrait.left{left:4%}
-.portrait.right{right:4%}
+.portrait{position:absolute;bottom:19%;height:min(76vh,880px);z-index:2;transition:filter .35s,opacity .35s,transform .35s;opacity:0;filter:drop-shadow(0 12px 24px rgba(0,0,0,.65))}
+.portrait img{height:100%;width:auto;display:block}
+.portrait.left{left:2%}
+.portrait.right{right:2%}
+.portrait.center{left:50%;transform:translateX(-50%);z-index:1}
 .portrait.show{opacity:1}
-.portrait.dim{filter:brightness(.42) saturate(.55)}
+.portrait.dim{filter:brightness(.45) saturate(.55) drop-shadow(0 12px 24px rgba(0,0,0,.65))}
 .portrait.active{transform:translateY(-6px)}
+.portrait.center.active{transform:translateX(-50%) translateY(-6px)}
+/* full-screen CG events */
+#cgLayer{position:absolute;inset:0;z-index:6;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+#cgLayer.show{opacity:1}
+#cgLayer img{width:100%;height:100%;object-fit:contain;display:block}
 #toolbar{position:absolute;top:0;right:0;left:0;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;padding:8px;z-index:30}
 .tool-btn{background:rgba(10,10,13,.82);color:#d8d2cc;border:1px solid var(--line);font-size:11px;letter-spacing:.08em;padding:7px 9px}
 .tool-btn.on{border-color:var(--red);color:#f0c4ca}
@@ -103,8 +112,9 @@ button{font-family:inherit;cursor:pointer}
 .result-text{line-height:2.05;font-size:15px;color:#ddd6d0;white-space:pre-wrap;margin-bottom:28px}
 .result-panel .menu-btn{max-width:320px}
 @media (max-width:480px){
-  .portrait{width:44vw;height:38vh;bottom:29%}
-  .portrait.left{left:1%}.portrait.right{right:1%}
+  .portrait{height:47vh;bottom:27%}
+  .portrait.left{left:-5%}
+  .portrait.right{right:-5%}
   #dialogue{min-height:29%;padding:24px 15px 26px}
   #textBox{font-size:15px;line-height:1.85}
   .tool-btn{font-size:10px;padding:6px 6px}

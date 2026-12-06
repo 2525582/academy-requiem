@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ACADEMY REQUIEM ― 黒薔薇の連続殺人</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="app">
@@ -15,6 +15,7 @@
 
   <!-- Title screen -->
   <section id="titleScreen" class="screen is-active">
+    <div class="title-bg"><img src="images/cg_key.jpg" alt=""></div>
     <div class="title-inner">
       <p class="title-kicker">A VISUAL NOVEL OF THE ACADEMY</p>
       <h1 class="title-main">ACADEMY<br>REQUIEM</h1>
@@ -69,9 +70,12 @@
     <div id="chapterCard"><p id="chapterCardKicker">CHAPTER</p><h2 id="chapterCardTitle"></h2></div>
 
     <div id="stage">
-      <div id="portraitShiori" class="portrait left"><img src="images/shiori.jpg" alt="西園寺詩織"></div>
-      <div id="portraitIbara" class="portrait right"><img src="images/ibara.jpg" alt="華園棘薔薇"></div>
+      <div id="portraitSeiichi" class="portrait center"><img src="images/seiichi.png" alt="藤宮誠一"></div>
+      <div id="portraitShiori" class="portrait left"><img src="images/shiori_normal.png" alt="西園寺詩織"></div>
+      <div id="portraitIbara" class="portrait right"><img src="images/ibara_normal.png" alt="華園棘薔薇"></div>
     </div>
+
+    <div id="cgLayer"><img id="cgImg" src="" alt=""></div>
 
     <div id="toolbar">
       <button class="tool-btn" id="btnClues">手帳 <span id="clueCount"></span></button>
@@ -165,6 +169,6 @@
     </div>
   </section>
 </div>
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
