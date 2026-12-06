@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ACADEMY REQUIEM ― 黒薔薇の連続殺人</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+  <!-- Background scene layer -->
+  <div id="bgLayer" class="bg-classroom"><div class="bg-vignette"></div><div class="bg-grain"></div></div>
+  <div id="flashLayer"></div>
+  <div id="fadeLayer"></div>
+
+  <!-- Title screen -->
+  <section id="titleScreen" class="screen is-active">
+    <div class="title-inner">
+      <p class="title-kicker">A VISUAL NOVEL OF THE ACADEMY</p>
+      <h1 class="title-main">ACADEMY<br>REQUIEM</h1>
+      <p class="title-sub">― 黒薔薇の連続殺人 ―</p>
+      <p class="title-lead">転入初日、最初の事件が起きた。<br>疑われるのは、あなた。真実を追うのは、完璧な令嬢と、美しすぎる宿敵。</p>
+      <div class="title-menu">
+        <button id="btnStart" class="menu-btn primary">はじめから</button>
+        <button id="btnContinue" class="menu-btn">つづきから</button>
+        <button id="btnChapters" class="menu-btn">章選択</button>
+        <button id="btnEndings" class="menu-btn">エンディング記録</button>
+        <button id="btnHowto" class="menu-btn">あそびかた</button>
+      </div>
+      <p class="title-foot">SAIONJI SHIORI / HANAZONO IBARA — ORIGINAL VISUAL NOVEL</p>
+    </div>
+  </section>
+
+  <!-- Chapter select -->
+  <section id="chapterScreen" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title">CHAPTER SELECT</h2>
+      <p class="panel-note">解放済みの章から始められます。手がかりはその章の開始時点の状態になります。</p>
+      <div id="chapterList" class="chapter-list"></div>
+      <button class="menu-btn back-btn" data-back-title>タイトルへ戻る</button>
+    </div>
+  </section>
+
+  <!-- Ending record -->
+  <section id="endingScreen" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title">ENDING RECORD</h2>
+      <p class="panel-note">到達したエンディングが記録されます。</p>
+      <div id="endingList" class="ending-list"></div>
+      <button class="menu-btn back-btn" data-back-title>タイトルへ戻る</button>
+    </div>
+  </section>
+
+  <!-- How to -->
+  <section id="howtoScreen" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title">HOW TO PLAY</h2>
+      <div class="howto-body">
+        <p>画面をタップ／クリックすると物語が進みます。選択肢で行動を選ぶと、手がかりが手帳に記録され、物語が分岐します。</p>
+        <p>手がかりの数が、最後の推理の結果を左右します。気になる場所は、よく調べてください。</p>
+        <p>ボタン：手帳＝集めた手がかり／記録＝バックログ／自動＝オート再生／早送＝既読スキップ／保存＝セーブ／読込＝ロード／設定＝文字速度。</p>
+      </div>
+      <button class="menu-btn back-btn" data-back-title>タイトルへ戻る</button>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="gameScreen" class="screen">
+    <div id="chapterCard"><p id="chapterCardKicker">CHAPTER</p><h2 id="chapterCardTitle"></h2></div>
+
+    <div id="stage">
+      <div id="portraitShiori" class="portrait left"><img src="images/shiori.jpg" alt="西園寺詩織"></div>
+      <div id="portraitIbara" class="portrait right"><img src="images/ibara.jpg" alt="華園棘薔薇"></div>
+    </div>
+
+    <div id="toolbar">
+      <button class="tool-btn" id="btnClues">手帳 <span id="clueCount"></span></button>
+      <button class="tool-btn" id="btnBacklog">記録</button>
+      <button class="tool-btn" id="btnAuto">自動</button>
+      <button class="tool-btn" id="btnSkip">早送</button>
+      <button class="tool-btn" id="btnSave">保存</button>
+      <button class="tool-btn" id="btnLoad">読込</button>
+      <button class="tool-btn" id="btnConfig">設定</button>
+      <button class="tool-btn" id="btnMute">音声ON</button>
+      <button class="tool-btn" id="btnTitle">題名</button>
+    </div>
+
+    <div id="choiceLayer" class="hidden"><div id="choiceBox"></div></div>
+
+    <div id="dialogue">
+      <div id="nameBox">　</div>
+      <p id="textBox"></p>
+      <span id="nextMark">NEXT</span>
+    </div>
+    <div id="toast"></div>
+  </section>
+
+  <!-- Clue notebook -->
+  <div id="cluePanel" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 class="panel-title">CLUE NOTEBOOK</h2>
+      <p class="panel-note">集めた手がかり。最後の推理では数がものを言います。</p>
+      <div id="clueList"></div>
+      <button class="menu-btn" id="btnCloseClues">閉じる</button>
+    </div>
+  </div>
+
+  <!-- Backlog -->
+  <div id="backlogPanel" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 class="panel-title">BACKLOG</h2>
+      <div id="backlogList"></div>
+      <button class="menu-btn" id="btnCloseBacklog">閉じる</button>
+    </div>
+  </div>
+
+  <!-- Config -->
+  <div id="configPanel" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 class="panel-title">SETTINGS</h2>
+      <label class="config-row">文字の速さ
+        <select id="speedSelect">
+          <option value="45">ゆっくり</option>
+          <option value="28">ふつう</option>
+          <option value="14">はやい</option>
+          <option value="0">一瞬</option>
+        </select>
+      </label>
+      <label class="config-row">オートの間隔
+        <select id="autoSelect">
+          <option value="2600">ゆっくり</option>
+          <option value="1700">ふつう</option>
+          <option value="1000">はやい</option>
+        </select>
+      </label>
+      <label class="config-row">BGM
+        <select id="bgmToggle">
+          <option value="on">ON</option>
+          <option value="off">OFF</option>
+        </select>
+      </label>
+      <label class="config-row">BGM音量
+        <input type="range" id="bgmVolume" min="0" max="100" value="50">
+      </label>
+      <label class="config-row">効果音
+        <select id="seToggle">
+          <option value="on">ON</option>
+          <option value="off">OFF</option>
+        </select>
+      </label>
+      <label class="config-row">効果音音量
+        <input type="range" id="seVolume" min="0" max="100" value="60">
+      </label>
+      <button class="menu-btn" id="btnCloseConfig">閉じる</button>
+    </div>
+  </div>
+
+  <!-- Ending result -->
+  <section id="resultScreen" class="screen panel-screen">
+    <div class="panel result-panel">
+      <p class="title-kicker" id="resultKicker">ENDING</p>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <p class="result-text" id="resultText"></p>
+      <button class="menu-btn primary" id="btnResultTitle">タイトルへ</button>
+    </div>
+  </section>
+</div>
+<script src="script.js?v=1"></script>
+</body>
+</html>
